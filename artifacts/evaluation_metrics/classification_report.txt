@@ -1,0 +1,13 @@
+ANN Classification Report
+==============================
+Test Loss: 0.3398
+Test Accuracy: 0.8610
+
+              precision    recall  f1-score   support
+
+           0       0.87      0.97      0.92      1607
+           1       0.78      0.40      0.53       393
+
+    accuracy                           0.86      2000
+   macro avg       0.83      0.69      0.73      2000
+weighted avg       0.85      0.86      0.84      2000

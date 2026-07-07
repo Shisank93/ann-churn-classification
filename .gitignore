@@ -1,0 +1,26 @@
+# Virtual Environment
+venv/
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs and boards
+logs/
+.webports
+
+# VS Code settings
+.vscode/
+
+# Intermediate pipeline data (large numpy arrays)
+artifacts/X_train.npy
+artifacts/X_test.npy
+artifacts/y_train.npy
+artifacts/y_test.npy

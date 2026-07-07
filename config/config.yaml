@@ -1,0 +1,21 @@
+# Data paths
+data:
+  raw_path: "Churn_Modelling.csv"
+  test_size: 0.2
+  random_state: 42
+
+# Training configurations
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.01
+  early_stopping_patience: 10
+
+# Saved artifact paths
+artifacts:
+  dir: "artifacts"
+  scaler_path: "artifacts/scaler.pkl"
+  gender_encoder_path: "artifacts/label_encode_gender.pkl"
+  geo_encoder_path: "artifacts/label_encode_geography.pkl"
+  model_path: "artifacts/model.h5"
+  evaluation_dir: "artifacts/evaluation_metrics"
