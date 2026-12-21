@@ -93,6 +93,9 @@ class ChurnPredictor:
         df_final = pd.concat([df_base.reset_index(drop=True), df_geo], axis=1)
         
         # 5. Scale features
+        expected = getattr(self.scaler, "feature_names_in_", None)
+        if expected is not None:
+            df_final = df_final.loc[:, list(expected)]
         scaled_features = self.scaler.transform(df_final)
         
         # 6. Predict probability

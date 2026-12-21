@@ -1,6 +1,7 @@
 import os
 import datetime
 import tensorflow as tf
+from sklearn.model_selection import train_test_split
 from tensorflow.keras.callbacks import EarlyStopping, TensorBoard
 from src.config_manager import ConfigManager
 from src.model import build_model
@@ -19,16 +20,19 @@ def train_model(X_train, y_train, X_test, y_test, config_manager: ConfigManager)
     model_path = config_manager.get_absolute_path(artifacts_config["model_path"])
     os.makedirs(os.path.dirname(model_path), exist_ok=True)
     
+    # Reserve validation data from training only; keep test data untouched.
+    seed = config_manager.get_data_config().get("random_state", 42)
+    tf.keras.utils.set_random_seed(seed)
+    X_train, X_val, y_train, y_val = train_test_split(
+        X_train, y_train, test_size=0.2, random_state=seed, stratify=y_train
+    )
+
     # Build model
     input_dim = X_train.shape[1]
     model = build_model(input_dim)
     
-    # Select optimizer - handle Apple Silicon legacy legacy.Adam warning if needed
-    try:
-        optimizer = tf.keras.optimizers.legacy.Adam(learning_rate=learning_rate)
-    except AttributeError:
-        optimizer = tf.keras.optimizers.Adam(learning_rate=learning_rate)
-        
+    optimizer = tf.keras.optimizers.Adam(learning_rate=learning_rate)
+
     model.compile(
         optimizer=optimizer,
         loss="binary_crossentropy",
@@ -53,7 +57,7 @@ def train_model(X_train, y_train, X_test, y_test, config_manager: ConfigManager)
     history = model.fit(
         X_train,
         y_train,
-        validation_data=(X_test, y_test),
+        validation_data=(X_val, y_val),
         epochs=epochs,
         batch_size=batch_size,
         callbacks=[tensorboard_callback, early_stopping_callback],

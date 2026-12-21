@@ -8,3 +8,4 @@ pyyaml
 streamlit
 setuptools
 wheel
+tensorboard

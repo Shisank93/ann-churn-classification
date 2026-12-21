@@ -1,0 +1,25 @@
+name: ML pipeline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q src main.py app.py
+      - run: python main.py
+      - name: Inference smoke test
+        run: |
+          python - <<'PY'
+          from src.predict import ChurnPredictor
+          p = ChurnPredictor()
+          score, label = p.predict(dict(CreditScore=650, Geography=p.get_geography_categories()[0], Gender=p.get_gender_categories()[0], Age=35, Tenure=5, Balance=0., NumOfProducts=1, HasCrCard=1, IsActiveMember=1, EstimatedSalary=50000.))
+          assert 0 <= score <= 1
+          assert isinstance(label, bool)
+          PY
