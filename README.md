@@ -1,6 +1,6 @@
 # ANN Customer Churn Classification Pipeline
 
-This project builds a production-grade, modular Artificial Neural Network (ANN) classification pipeline to predict customer churn using bank customer demographics. It replaces the experimental notebook and refactors the serving application into clean, modular python components.
+This project builds a modular Artificial Neural Network (ANN) classification pipeline to predict customer churn using bank customer demographics. It replaces the experimental notebook and refactors the serving application into clean, modular python components.
 
 ## Directory Structure
 
@@ -39,7 +39,7 @@ annclassification/
 ## Getting Started
 
 ### 1. Setup Environment
-Ensure you have Python 3.9+ installed. It is recommended to use a virtual environment:
+Ensure your Python version is supported by TensorFlow. It is recommended to use a virtual environment:
 ```bash
 # Create virtual environment (if not already done)
 python3 -m venv venv
@@ -50,7 +50,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Configure Pipeline Settings
-All hyperparameter tuning and file paths are centralized in [config/config.yaml](file:///Users/shisank_/Desktop/annclassification/config/config.yaml). You can customize features like epochs, learning rate, and split ratios there.
+All hyperparameter tuning and file paths are centralized in [config/config.yaml](config/config.yaml). You can customize features like epochs, learning rate, and split ratios there.
 
 ### 3. Run Pipeline Orchestration
 You can run the end-to-end pipeline in one go, or run steps individually:
@@ -78,7 +78,7 @@ You can run the end-to-end pipeline in one go, or run steps individually:
 ## Monitoring and Metrics
 
 ### 1. Visual Evaluations
-After running the pipeline, check the [artifacts/evaluation_metrics/](file:///Users/shisank_/Desktop/annclassification/artifacts/evaluation_metrics) folder:
+After running the pipeline, check the [artifacts/evaluation_metrics/](artifacts/evaluation_metrics) folder:
 * `classification_report.txt`: Precision, Recall, F1 score, and overall test accuracy.
 * `confusion_matrix.png`: Heatmap showing true positive, true negative, false positive, and false negative predictions.
 * `learning_curves.png`: Training vs. Validation Loss and Accuracy curves.
@@ -99,3 +99,10 @@ Launch the web application to run real-time user-driven prediction scenarios:
 streamlit run app.py
 ```
 Input customer parameters in the dashboard (e.g., Credit Score, Geography, Age, Tenure, Balance, etc.) and click **Predict Churn** to view predictions.
+
+
+## Evaluation protocol
+Training uses a stratified train/test split and reserves validation data from the training partition for early stopping. Retrain before reporting updated metrics. The existing saved artifacts may predate these changes. Model scores are not independently calibrated; this is an educational project, not a production banking decision system.
+
+## Demo
+[Streamlit application](https://ann-churn-classification-r3dvr6bqnpknjfxrjz9uzy.streamlit.app/)
